@@ -1,0 +1,66 @@
+{% extends "scientific_app/base.html" %}
+
+{% block title %}Berekening — My Scientific Club{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <h2>Health Calculator</h2>
+    <p class="lead">
+        Vul de gegevens in en de app berekent BMI, BMR en de aanbevolen
+        dagelijkse calorie-inname (sedentair). Het resultaat wordt
+        opgeslagen in de database.
+    </p>
+
+    <form method="post" class="health-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-row">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                    <ul class="errors">
+                        {% for err in field.errors %}<li>{{ err }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Bereken</button>
+    </form>
+</section>
+
+{% if result %}
+<section class="result">
+    <h2>Resultaat voor "{{ result.name }}"</h2>
+    <div class="result-grid">
+        <div class="result-card">
+            <span class="result-label">BMI</span>
+            <span class="result-value">{{ result.bmi }}</span>
+            <span class="result-unit">kg/m²</span>
+        </div>
+        <div class="result-card highlight">
+            <span class="result-label">Categorie</span>
+            <span class="result-value-text">{{ result.category }}</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">BMR</span>
+            <span class="result-value">{{ result.bmr }}</span>
+            <span class="result-unit">kcal/dag</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Sedentair</span>
+            <span class="result-value">{{ result.daily_calories }}</span>
+            <span class="result-unit">kcal/dag</span>
+        </div>
+    </div>
+    <p class="meta">
+        Opgeslagen op {{ result.created_at|date:"d M Y, H:i" }} —
+        <a href="{% url 'scientific_app:history' %}">bekijk alle metingen</a>.
+    </p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "scientific_app/base.html" %}
+
+{% block title %}Historiek — My Scientific Club{% endblock %}
+
+{% block content %}
+<section>
+    <h2>Historiek van berekeningen</h2>
+    <p class="lead">Alle metingen die in de SQLite-database zijn opgeslagen.</p>
+
+    {% if measurements %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Naam</th>
+                    <th>Gewicht</th>
+                    <th>Lengte</th>
+                    <th>Leeftijd</th>
+                    <th>Geslacht</th>
+                    <th>BMI</th>
+                    <th>Categorie</th>
+                    <th>BMR</th>
+                    <th>Calorieën</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in measurements %}
+                <tr>
+                    <td>{{ m.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>{{ m.name }}</td>
+                    <td>{{ m.weight_kg }} kg</td>
+                    <td>{{ m.height_cm }} cm</td>
+                    <td>{{ m.age }}</td>
+                    <td>{{ m.get_sex_display }}</td>
+                    <td><strong>{{ m.bmi }}</strong></td>
+                    <td>{{ m.category }}</td>
+                    <td>{{ m.bmr }}</td>
+                    <td>{{ m.daily_calories }}</td>
+                    <td>
+                        <form method="post"
+                              onsubmit="return confirm('Verwijder deze meting?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="measurement_id" value="{{ m.pk }}">
+                            <button type="submit" class="btn-link-danger">✕</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <p>Nog geen metingen.</p>
+            <a href="{% url 'scientific_app:calculate' %}" class="btn btn-primary">
+                Doe een eerste berekening
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

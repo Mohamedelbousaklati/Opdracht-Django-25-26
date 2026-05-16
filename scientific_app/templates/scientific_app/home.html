@@ -1,0 +1,54 @@
+{% extends "scientific_app/base.html" %}
+
+{% block title %}Home — My Scientific Club{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h2>Welkom bij de Scientific Club</h2>
+    <p class="lead">
+        Deze app past een wetenschappelijke formule toe — meer bepaald de
+        berekening van de <strong>Body Mass Index (BMI)</strong> en het
+        <strong>Basaal Metabolisme (BMR)</strong> volgens de
+        Mifflin-St Jeor-vergelijking — in een Django MVT-context.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{% url 'scientific_app:calculate' %}" class="btn btn-primary">
+            ▶ Start een nieuwe berekening
+        </a>
+        <a href="{% url 'scientific_app:history' %}" class="btn btn-secondary">
+            📊 Bekijk historiek ({{ measurement_count }})
+        </a>
+    </div>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>Inputs</h3>
+        <ul>
+            <li>Gewicht (kg)</li>
+            <li>Lengte (cm)</li>
+            <li>Leeftijd (jaar)</li>
+            <li>Geslacht (M/V)</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Outputs</h3>
+        <ul>
+            <li>BMI-waarde (kg/m²)</li>
+            <li>WHO BMI-categorie</li>
+            <li>BMR (kcal/dag)</li>
+            <li>Sedentaire calorieën (kcal/dag)</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Stack</h3>
+        <ul>
+            <li>Python 3 + Django 5</li>
+            <li>MVT (Model — View — Template)</li>
+            <li>SQLite (later: Cloud SQL)</li>
+            <li>Repo: GitHub</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}
